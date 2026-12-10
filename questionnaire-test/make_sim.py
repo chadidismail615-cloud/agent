@@ -187,6 +187,19 @@ with open(OUT / "SIMULE_reponses_format_google_forms.csv", "w", newline="", enco
     for r in rows:
         w.writerow([r[c] for c in form_cols])
 
+# ---------------------------------------------------------------- jamovi-ready CSV (short variable names)
+JAMOVI_NAMES = {
+    "SOURCE": "source", "ID": "id", "Q_consentement": "consentement", "Q_suit_createur": "suit_createur",
+    "Q_nom_createur": "nom_createur", "Q_vu_contenu_marque": "vu_sponsor", "Q_marque": "marque",
+    "Q_achete_marque": "achete_marque", "Q_genre": "genre", "Q_18_34": "age_18_34", "Q_pays": "pays",
+}
+jamovi_cols = form_cols + ["note_simulation"]
+with open(OUT / "SIMULE_jamovi.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow([JAMOVI_NAMES.get(c, c) for c in jamovi_cols])
+    for r in rows:
+        w.writerow([r[c] for c in jamovi_cols])
+
 # ---------------------------------------------------------------- quick sanity stats
 def alpha(codes):
     m = np.array([[r[c] for c in codes] for r in rows], float)
